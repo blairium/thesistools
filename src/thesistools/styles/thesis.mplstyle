@@ -1,7 +1,7 @@
 # Matplotlib style for Latex thesis figures.
 
 # Figure size
-figure.figsize : 6.062992528019925, 3.747135455852963  
+figure.figsize : 6.062992528019925, 3.747135455852963
 
 # Set color cycle #Colourblnd safe
 axes.prop_cycle : cycler('color', ['CC6677', '332288', 'DDCC77', '117733', '88CCEE', '882255', '44AA99', '999933', 'AA4499', 'DDDDDD'])
@@ -46,13 +46,10 @@ legend.frameon : False
 savefig.bbox : tight
 savefig.pad_inches : 0.05
 
-# Use serif fonts
-# font.serif : Times
-mathtext.fontset : dejavuserif
+# Use Noto Sans (bundled with this package and registered with matplotlib on import)
+font.family : sans-serif
+font.sans-serif : Noto Sans, DejaVu Sans, sans-serif
+mathtext.fontset : dejavusans
 
-
-
-# Use LaTeX for math formatting
 pgf.texsystem: pdflatex
 pgf.rcfonts:False
-text.latex.preamble : \usepackage{amsmath} \usepackage{amssymb} \usepackage{sfmath}

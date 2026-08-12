@@ -1,16 +1,18 @@
 # thesistools/plotting.py
-"""_summary_
-A collection of plotting tools for the Latex Thesis template
+"""A collection of plotting tools for the Latex Thesis template.
+
 Author: Blair Haydon 2025
 """
 
 from __future__ import annotations
+
+from dataclasses import dataclass
 from string import ascii_lowercase
 from typing import Literal
-import numpy as np
-import matplotlib.pyplot as plt
+
 import matplotlib as mpl
-from dataclasses import dataclass
+import matplotlib.pyplot as plt
+import numpy as np
 
 
 @dataclass
@@ -62,7 +64,6 @@ def add_subfig_label(
         textcoords="offset fontsize",
         fontsize="medium",
         verticalalignment="top",
-        fontfamily="serif",
         bbox=dict(
             facecolor=facecolor,
             edgecolor=edgecolor,
@@ -131,9 +132,7 @@ def get_colour(key):
 
 def offset(myFig, myAx, n=1, yOff=60):
     dx, dy = 0.0, yOff / myFig.dpi
-    return myAx.transData + mpl.transforms.ScaledTranslation(
-        dx, n * dy, myFig.dpi_scale_trans
-    )
+    return myAx.transData + mpl.transforms.ScaledTranslation(dx, n * dy, myFig.dpi_scale_trans)
 
 
 def presentation_size(
@@ -143,18 +142,18 @@ def presentation_size(
     BIGGER_SIZE: int = 40,
     LINE_WIDTH: float = 2,
 ):
-    """presentation_size _summary_
+    """Set rcParams for a presentation-sized figure (larger fonts, thicker lines).
 
     Parameters
     ----------
-    size : Literal[&quot;A0&quot;, &quot;A1&quot;, &quot;A2&quot;, &quot;A4&quot;, &quot;A5&quot;, &quot;POWERPOINT&quot;]
-        _description_
+    size : Literal["A0", "A1", "A2", "A4", "A5", "POWERPOINT"]
+        Target paper/slide size, used to set the figure width.
     SMALL_SIZE : int, optional
-        _description_, by default 24
+        Tick and legend font size, by default 24
     MEDIUM_SIZE : int, optional
-        _description_, by default 32
+        Axes label and title font size, by default 32
     BIGGER_SIZE : int, optional
-        _description_, by default 40
+        Figure title font size, by default 40
     """
     golden_mean = (np.sqrt(5) - 1.0) / 2.0  # Aesthetic ratio\n",
 
@@ -184,7 +183,7 @@ def presentation_size(
         {
             "text.usetex": True,
             "font.family": "serif",
-            "font.sans-serif": "Palatino",
+            "font.serif": "Palatino",
         }
     )
     plt.rcParams["figure.figsize"] = fig_size
