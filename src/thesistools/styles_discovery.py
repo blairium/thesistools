@@ -1,11 +1,11 @@
-'''Based on https://github.com/garrettj403/SciencePlots/blob/master/scienceplots/styles_discovery.py
+"""Based on https://github.com/garrettj403/SciencePlots/blob/master/scienceplots/styles_discovery.py
 
 Reimplements the two helpers that used to be taken from ``matplotlib.style.core``
 (``read_style_directory`` and ``update_nested_dict``). That module was deprecated
 in matplotlib 3.10 and removed in 3.11, so only public API is used here:
 ``matplotlib.rc_params_from_file`` plus the ``matplotlib.style`` library/available
 containers, which are a plain dict and a plain list in every version.
-'''
+"""
 
 import logging
 import os
@@ -37,9 +37,7 @@ def read_style_directory(style_dir):
     for path in sorted(Path(style_dir).glob(f"*.{STYLE_EXTENSION}")):
         with warnings.catch_warnings(record=True) as warns:
             warnings.simplefilter("always")
-            styles[path.stem] = mpl.rc_params_from_file(
-                path, use_default_template=False
-            )
+            styles[path.stem] = mpl.rc_params_from_file(path, use_default_template=False)
         for warn in warns:
             _log.warning("In %s: %s", path, warn.message)
     return styles
