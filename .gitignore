@@ -2,9 +2,13 @@
 __pycache__/
 *.py[oc]
 build/
+dist/
 
 
 *.egg-info
 
 # Virtual environments
 .venv
+
+
+.claude
